@@ -48,6 +48,8 @@ canvas{width:100%;height:300px;border-radius:16px;background:#3a1630;display:blo
 .tick input{width:22px;height:22px;flex:none}
 .fc{min-height:120px;display:flex;align-items:center;justify-content:center;text-align:center;border:1.5px dashed var(--g);border-radius:16px;padding:14px;cursor:pointer;font-size:1.2rem;margin:8px 0}
 small{opacity:.8}
+#intro{position:fixed;inset:0;z-index:45;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(255,238,243,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow:auto}
+#intro .box{max-width:520px;width:100%;margin:auto}#intro p{font-size:1.25rem;margin:.6em 0}#intro .sg{font-family:'Great Vibes',cursive;font-size:2rem;color:var(--g);margin-top:14px}
 </style></head>
 <body>
 <video id="bgv" autoplay muted loop playsinline preload="auto" poster="img/poster.jpg"><source src="bg.mp4" type="video/mp4"></video>
@@ -62,6 +64,24 @@ small{opacity:.8}
  <button class="btn" id="wb">Open</button>
 </div></div>
 
+<div id="intro"><div class="box card">
+ <div id="i1">
+  <h2>Kiki Baby,</h2>
+  <p>I am sorry for the unnecessary hurt I put you through. You did not deserve it.</p>
+  <p>I promise I am not going to hurt you. You are my one and only, and I value you so much.</p>
+  <p>I have learned my lesson.</p>
+  <div class="sg">Nana Kwame</div>
+  <button class="btn" onclick="introNext()">OK</button>
+ </div>
+ <div id="i2" style="display:none">
+  <h2>What this page is for</h2>
+  <p>I made this page to tell you how much I love you.</p>
+  <p>Even when I am not there, my thoughts are with you. Any moment I am not around you, I am with you through this link.</p>
+  <p>When we are not texting, when we are sleeping, my thoughts are here with you.</p>
+  <p>Every note, letter, photo and game is a piece of my heart for you.</p>
+  <button class="btn" onclick="introDone()">Enter</button>
+ </div>
+</div></div>
 <div class="wrap" id="app" style="display:none">
  <h1 id="ttl">Kiki Baby</h1>
  <p class="sub" id="sub"></p>
@@ -260,12 +280,15 @@ var stars=[],cvx;function sky(){var c=$('cv');cvx=c.getContext('2d');if(!stars.l
 /* ===== gallery ===== */
 function gal(){var h='';for(var i=1;i<=CFG.photos;i++)h+='<img src="img/k'+i+'.jpg" loading="lazy" onclick="lb(this.src)">';$('gal').innerHTML=h}
 function lb(s){$('lbi').src=s;$('lb').style.display='flex'}
+function introNext(){$('i1').style.display='none';$('i2').style.display='block';$('intro').scrollTop=0}
+function introDone(){$('intro').style.display='none';lset('introSeen','1')}
+function introInit(){if(lget('introSeen'))return;$('i1').style.display='block';$('i2').style.display='none';$('intro').style.display='flex'}
 /* ===== tabs ===== */
 var TB=[['today','Today'],['notes','Notes'],['open','Open when'],['letter','Letter'],['why','Why I love you'],['story','Our story'],['sky','Our sky'],['play','Play'],['mood','Mood'],['much','How much'],['voice','Voice & wishes'],['bucket','Together'],['study','Study']];
 var IC={today:'🏠',notes:'💌',open:'📬',letter:'✉️',why:'💛',story:'📸',sky:'🌙',play:'🎮',mood:'🌸',much:'💗',voice:'🎧',bucket:'🌅',study:'📚'};
 function show(id){TB.forEach(function(t){$('s-'+t[0]).classList.toggle('on',t[0]===id)});if(id==='sky')sky();if(id==='letter')$('lt').textContent=letter();if(id==='notes')note();if(id==='today')$('hero').src='img/k'+(1+Math.floor(Math.random()*CFG.photos))+'.jpg';window.scrollTo(0,0)}
 function start(){$('sub').textContent='From Nana Kwame, with love';$('tabs').innerHTML=TB.slice(1).map(function(t){return'<button class="tile" data-t="'+t[0]+'"><span>'+IC[t[0]]+'</span>'+t[1]+'</button>'}).join('');Array.from(document.querySelectorAll('#tabs .tile')).forEach(function(b){b.onclick=function(){show(b.dataset.t)}});TB.slice(1).forEach(function(t){var d=document.createElement('button');d.className='back';d.textContent='← Menu';d.onclick=function(){show('today')};var e=$('s-'+t[0]);e.insertBefore(d,e.firstChild)});
  $('ow').innerHTML=OW.map(function(o,i){return'<button class="btn alt" data-i="'+i+'">'+o[0]+'</button>'}).join('');Array.from(document.querySelectorAll('#ow .btn')).forEach(function(b){b.onclick=function(){$('ot').textContent=OW[+b.dataset.i][1]}});
- toToday();gal();quiz();memo();moods();bk();wl();dkInit();$('sn').value=lget('notes')||'';$('rg').oninput.call($('rg'));show('today')}
+ toToday();gal();quiz();memo();moods();bk();wl();dkInit();$('sn').value=lget('notes')||'';$('rg').oninput.call($('rg'));show('today');introInit()}
 window.addEventListener('DOMContentLoaded',function(){try{if(sessionStorage.kikiADM==='1')unlock(true);else if(sessionStorage.kikiADM==='0')unlock(false)}catch(e){}});
 </script></body></html>
