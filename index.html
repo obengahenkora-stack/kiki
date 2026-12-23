@@ -116,6 +116,7 @@ small{opacity:.8}
    <p>It started on <b>18 July 2024</b>. Today is <b id="sd"></b>.</p>
    <p id="st2"></p>
    <div class="gal" id="gal"></div></div>
+  <div class="card"><h2>Our videos</h2><p><small>Tap a video to watch it with sound.</small></p><div class="gal" id="vg"></div></div>
  </section>
 
  <section class="sec" id="s-sky">
@@ -179,7 +180,7 @@ small{opacity:.8}
  </section>
  <p class="sub"><small>Made for you, with love. 💛</small></p>
 </div>
-<div id="lb" onclick="this.style.display='none'"><img id="lbi"></div>
+<div id="lb" onclick="lbClose()"><img id="lbi"><video id="lbv" controls playsinline style="display:none;max-width:96%;max-height:94%;border-radius:10px" onclick="event.stopPropagation()"></video></div>
 
 <script>
 /* ===== settings ===== */
@@ -303,7 +304,9 @@ var stars=[],cvx;function sky(){var c=$('cv');cvx=c.getContext('2d');if(!stars.l
  c.onclick=function(e){var b=c.getBoundingClientRect();stars.push({x:(e.clientX-b.left)*800/b.width,y:(e.clientY-b.top)*600/b.height,r:2,p:0,w:1});$('skm').textContent=pick(['Wish made. I will make it come true. 💛','That star is for you.','I wished for you, again.','One more star for us.'])}}
 /* ===== gallery ===== */
 function gal(){var h='';for(var i=1;i<=CFG.photos;i++)h+='<img src="img/k'+i+'.jpg" loading="lazy" onclick="lb(this.src)">';$('gal').innerHTML=h}
-function lb(s){$('lbi').src=s;$('lb').style.display='flex'}
+function lb(s){$('lbv').style.display='none';$('lbi').style.display='block';$('lbi').src=s;$('lb').style.display='flex'}
+function lbClose(){var v=$('lbv');v.pause();v.removeAttribute('src');$('lb').style.display='none'}
+function vids(){var h='';for(var i=1;i<=4;i++)h+='<img src="vid/v'+i+'.jpg" data-v="'+i+'" style="border:3px solid #fff" alt="">';$('vg').innerHTML=h;Array.from(document.querySelectorAll('#vg img')).forEach(function(m){m.onclick=function(){$('lbi').style.display='none';var v=$('lbv');v.style.display='block';v.src='vid/v'+m.dataset.v+'.mp4';$('lb').style.display='flex';v.play().catch(function(){})}})}
 function introNext(){$('i1').style.display='none';$('i2').style.display='block';$('intro').scrollTop=0}
 function introDone(){$('intro').style.display='none';lset('introSeen','1')}
 function introReplay(){$('i1').style.display='block';$('i2').style.display='none';$('intro').style.display='flex'}
@@ -326,6 +329,6 @@ var IC={today:'🏠',notes:'💌',open:'📬',letter:'✉️',why:'💛',story:'
 function show(id){TB.forEach(function(t){$('s-'+t[0]).classList.toggle('on',t[0]===id)});if(id==='sky')sky();if(id==='letter')$('lt').textContent=letter();if(id==='notes')note();if(id==='gift')gift();if(id==='meet')meet();if(id==='today')$('hero').src='img/k'+(1+Math.floor(Math.random()*CFG.photos))+'.jpg';window.scrollTo(0,0)}
 function start(){$('sub').textContent='From Nana Kwame, with love';$('tabs').innerHTML=TB.slice(1).map(function(t){return'<button class="tile" data-t="'+t[0]+'"><span>'+IC[t[0]]+'</span>'+t[1]+'</button>'}).join('');Array.from(document.querySelectorAll('#tabs .tile')).forEach(function(b){b.onclick=function(){show(b.dataset.t)}});TB.slice(1).forEach(function(t){var d=document.createElement('button');d.className='back';d.textContent='← Menu';d.onclick=function(){show('today')};var e=$('s-'+t[0]);e.insertBefore(d,e.firstChild)});
  $('ow').innerHTML=OW.map(function(o,i){return'<button class="btn alt" data-i="'+i+'">'+o[0]+'</button>'}).join('');Array.from(document.querySelectorAll('#ow .btn')).forEach(function(b){b.onclick=function(){$('ot').textContent=OW[+b.dataset.i][1]}});
- toToday();gal();quiz();memo();moods();bk();wl();dkInit();$('sn').value=lget('notes')||'';$('rg').oninput.call($('rg'));show('today');introInit();instInit()}
+ toToday();gal();vids();quiz();memo();moods();bk();wl();dkInit();$('sn').value=lget('notes')||'';$('rg').oninput.call($('rg'));show('today');introInit();instInit()}
 window.addEventListener('DOMContentLoaded',function(){try{if(sessionStorage.kikiADM==='1')unlock(true);else if(sessionStorage.kikiADM==='0')unlock(false)}catch(e){}});
 </script></body></html>
