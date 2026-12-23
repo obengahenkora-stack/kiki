@@ -47,6 +47,7 @@ canvas{width:100%;height:300px;border-radius:16px;background:#3a1630;display:blo
 .tick{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 .tick input{width:22px;height:22px;flex:none}
 .fc{min-height:120px;display:flex;align-items:center;justify-content:center;text-align:center;border:1.5px dashed var(--g);border-radius:16px;padding:14px;cursor:pointer;font-size:1.2rem;margin:8px 0}
+.ti{margin:0 0 10px;padding:10px 14px;border-left:4px solid var(--g);background:rgba(255,255,255,.7);border-radius:12px;font-size:1.05rem}
 small{opacity:.8}
 #intro{position:fixed;inset:0;z-index:45;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(255,238,243,.30);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);overflow:auto}
 #intro .box{max-width:520px;width:100%;margin:auto}#intro p{font-size:1.25rem;margin:.6em 0}#intro .sg{font-family:'Great Vibes',cursive;font-size:2rem;color:var(--g);margin-top:14px}
@@ -90,15 +91,6 @@ small{opacity:.8}
   <img class="hero" id="hero" src="img/k2.jpg" alt="">
   <div class="card"><h2 id="hi"></h2><div class="big" id="dn"></div><p id="bd"></p></div>
   <div class="tiles" id="tabs"></div>
-  <div class="card"><h2>What this page does</h2>
-   <p>This page is my way of loving you when I am not there. Every time you open it, you will find something new from me:</p>
-   <p style="margin:.3em 0">💌 <b>Notes, Letter and Daily gift</b> are new words from me, every day.<br>
-   📬 <b>Open when</b> has messages for the moments you need me.<br>
-   📸 <b>Our story</b> keeps our photos and videos.<br>
-   🎮 <b>Play</b> and 🌙 <b>Our sky</b> are for fun and wishes.<br>
-   🌸 <b>Mood</b> and 💬 <b>Message me</b> let you tell me how you feel.<br>
-   📚 <b>Study</b> helps you with your lectures, flashcards and timer.</p>
-   <p>Wherever you are, my thoughts are with you here. 💛</p></div>
   <div class="card" id="inst" style="display:none"><h2>Keep me on your phone</h2><p id="ip"></p><button class="btn" id="ib" style="display:none">Install on my phone</button></div>
   <div class="card"><h2>For you, right now</h2><div id="tn" class="big"></div><button class="btn alt" onclick="WA('Baby, I read what you sent me today 💛')">Reply on WhatsApp</button></div>
  </section>
@@ -334,9 +326,10 @@ function instInit(){var sa=window.matchMedia('(display-mode: standalone)').match
 if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
 /* ===== tabs ===== */
 var TB=[['today','Today'],['notes','Notes'],['open','Open when'],['letter','Letter'],['why','Why I love you'],['story','Our story'],['sky','Our sky'],['play','Play'],['mood','Mood'],['much','How much'],['voice','Voice & wishes'],['bucket','Together'],['gift','Daily gift'],['reply','Message me'],['meet','Countdown'],['study','Study']];
+var TI={notes:'A short note from me, just for you. A new one appears every minute, so come back whenever you miss me.',open:'Messages for the moments you need me. Pick the one that matches how you feel right now, and I will be there.',letter:'A letter I wrote for you. A new one appears every 6 hours, and there are thousands of them.',why:'The reasons I love you. Tap the button for a new reason each time.',story:'Our story since 18 July 2024, with the photos and videos of the moments we have shared.',sky:'Our own little sky. Tap anywhere to make a wish star, and I will wish for you too.',play:'Games for fun: a love quiz and a memory game with our photos.',mood:'Tell me how you feel today. I will always have a word for you.',much:'Slide the bar to see how much I love you.',voice:'A message I made for you that can be read to you out loud, and a place to keep your own wishes.',bucket:'All the things we will do together. Tick them off as we do them, and add your own ideas.',gift:'A little gift from me for every day. Open today\'s, and the days before it.',reply:'Write me anything you want. It opens WhatsApp so you can send it to me.',meet:'How many days until we see each other again.',study:'Your study corner: Civil Engineering flashcards, a focus timer, your notes and a reader for your lecture slides.'};
 var IC={today:'🏠',notes:'💌',open:'📬',letter:'✉️',why:'💛',story:'📸',sky:'🌙',play:'🎮',mood:'🌸',much:'💗',voice:'🎧',bucket:'🌅',gift:'🎁',reply:'💬',meet:'⏳',study:'📚'};
 function show(id){TB.forEach(function(t){$('s-'+t[0]).classList.toggle('on',t[0]===id)});if(id==='sky')sky();if(id==='letter')$('lt').textContent=letter();if(id==='notes')note();if(id==='gift')gift();if(id==='meet')meet();if(id==='today')$('hero').src='img/k'+(1+Math.floor(Math.random()*CFG.photos))+'.jpg';window.scrollTo(0,0)}
-function start(){$('sub').textContent='From Nana Kwame, with love';$('tabs').innerHTML=TB.slice(1).map(function(t){return'<button class="tile" data-t="'+t[0]+'"><span>'+IC[t[0]]+'</span>'+t[1]+'</button>'}).join('');Array.from(document.querySelectorAll('#tabs .tile')).forEach(function(b){b.onclick=function(){show(b.dataset.t)}});TB.slice(1).forEach(function(t){var d=document.createElement('button');d.className='back';d.textContent='← Menu';d.onclick=function(){show('today')};var e=$('s-'+t[0]);e.insertBefore(d,e.firstChild)});
+function start(){$('sub').textContent='From Nana Kwame, with love';$('tabs').innerHTML=TB.slice(1).map(function(t){return'<button class="tile" data-t="'+t[0]+'"><span>'+IC[t[0]]+'</span>'+t[1]+'</button>'}).join('');Array.from(document.querySelectorAll('#tabs .tile')).forEach(function(b){b.onclick=function(){show(b.dataset.t)}});TB.slice(1).forEach(function(t){var d=document.createElement('button');d.className='back';d.textContent='← Menu';d.onclick=function(){show('today')};var e=$('s-'+t[0]);e.insertBefore(d,e.firstChild);var q=document.createElement('p');q.className='ti';q.textContent=TI[t[0]]||'';e.insertBefore(q,d.nextSibling)});
  $('ow').innerHTML=OW.map(function(o,i){return'<button class="btn alt" data-i="'+i+'">'+o[0]+'</button>'}).join('');Array.from(document.querySelectorAll('#ow .btn')).forEach(function(b){b.onclick=function(){$('ot').textContent=OW[+b.dataset.i][1]}});
  toToday();gal();vids();quiz();memo();moods();bk();wl();dkInit();$('sn').value=lget('notes')||'';$('rg').oninput.call($('rg'));show('today');introInit();instInit()}
 window.addEventListener('DOMContentLoaded',function(){try{if(sessionStorage.kikiADM==='1')unlock(true);else if(sessionStorage.kikiADM==='0')unlock(false)}catch(e){}});
