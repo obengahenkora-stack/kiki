@@ -12,10 +12,10 @@
 html{font-size:115%}@media(min-width:900px){html{font-size:125%}}@media(min-width:1600px){html{font-size:140%}}
 body{margin:0;min-height:100vh;color:var(--tx);font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;background:var(--ink);line-height:1.45}
 #bgv,#bgi{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
-.shade{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(255,238,243,.55),rgba(255,244,247,.80))}
+.shade{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(255,238,243,.16),rgba(255,244,247,.34))}
 .wrap{max-width:640px;margin:0 auto;padding:14px 14px 80px}@media(min-width:900px){.wrap{max-width:760px}}@media(min-width:1600px){.wrap{max-width:880px}}
-h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:3.1rem;margin:2px 0 0;color:var(--g);text-align:center;line-height:1.1}
-.sub{text-align:center;opacity:.8;margin:0 0 10px;font-size:1rem}
+h1{text-shadow:0 1px 8px rgba(255,255,255,.9);font-family:'Great Vibes',cursive;font-weight:400;font-size:3.1rem;margin:2px 0 0;color:var(--g);text-align:center;line-height:1.1}
+.sub{text-shadow:0 1px 6px rgba(255,255,255,.9);text-align:center;opacity:.8;margin:0 0 10px;font-size:1rem}
 .hero{width:auto;max-width:100%;height:auto;max-height:68vh;display:block;margin:6px auto 12px;border-radius:26px;box-shadow:0 10px 30px rgba(194,69,107,.25);border:4px solid #fff}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 14px}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 6px;text-align:center;font:inherit;font-weight:600;color:var(--tx);cursor:pointer;font-size:.95rem}
@@ -35,7 +35,7 @@ textarea{min-height:90px;resize:vertical}
 .gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;cursor:pointer;border:3px solid #fff}
 #lb{position:fixed;inset:0;background:rgba(40,10,20,.92);display:none;z-index:50;align-items:center;justify-content:center}
 #lb img{max-width:96%;max-height:94%;border-radius:10px}
-#lock{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(255,238,243,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#lock{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(255,238,243,.18);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 #lock .box{max-width:340px;width:100%;text-align:center}
 #adm{position:fixed;top:8px;right:8px;z-index:30;background:var(--g);color:#fff;border-radius:12px;padding:3px 10px;font-size:.8rem;display:none}
 .qo{display:block;width:100%;text-align:left;margin:6px 0;background:rgba(255,255,255,.8);color:var(--tx);border:1px solid var(--line);border-radius:14px;padding:10px;font:inherit;cursor:pointer}
@@ -48,13 +48,13 @@ canvas{width:100%;height:300px;border-radius:16px;background:#3a1630;display:blo
 .tick input{width:22px;height:22px;flex:none}
 .fc{min-height:120px;display:flex;align-items:center;justify-content:center;text-align:center;border:1.5px dashed var(--g);border-radius:16px;padding:14px;cursor:pointer;font-size:1.2rem;margin:8px 0}
 small{opacity:.8}
-#intro{position:fixed;inset:0;z-index:45;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(255,238,243,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow:auto}
+#intro{position:fixed;inset:0;z-index:45;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(255,238,243,.30);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);overflow:auto}
 #intro .box{max-width:520px;width:100%;margin:auto}#intro p{font-size:1.25rem;margin:.6em 0}#intro .sg{font-family:'Great Vibes',cursive;font-size:2rem;color:var(--g);margin-top:14px}
 </style></head>
 <body>
 <video id="bgv" autoplay muted loop playsinline preload="auto" poster="img/poster.jpg"><source src="bg.mp4" type="video/mp4"></video>
 <div class="shade"></div>
-<div id="adm" onclick="introReplay()" style="cursor:pointer">Preview mode · nothing is saved · tap to see the opening notes</div>
+<div id="adm" onclick="introReplay()" style="cursor:pointer">Preview · tap for opening notes</div>
 
 <div id="lock"><div class="box card">
  <div style="font-family:'Great Vibes',cursive;font-size:2.6rem;color:var(--g)">For Kiki Baby</div>
