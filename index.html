@@ -54,7 +54,7 @@ small{opacity:.8}
 <body>
 <video id="bgv" autoplay muted loop playsinline preload="auto" poster="img/poster.jpg"><source src="bg.mp4" type="video/mp4"></video>
 <div class="shade"></div>
-<div id="adm">Preview mode · nothing is saved</div>
+<div id="adm" onclick="introReplay()" style="cursor:pointer">Preview mode · nothing is saved · tap to see the opening notes</div>
 
 <div id="lock"><div class="box card">
  <div style="font-family:'Great Vibes',cursive;font-size:2.6rem;color:var(--g)">For Kiki Baby</div>
@@ -208,7 +208,7 @@ function go(){var v=$('w').value.trim().toLowerCase();sha(v).then(function(h){
 var OP=['Kiki Baby,','My love,','Baby,','Hey you,','Ama,','Sweetheart,','My Kiki,','Beautiful,'];
 var MD=['I just thought of your smile','your laugh is my favourite sound','you make ordinary days feel special','I am so proud of how hard you work','I love how you light up a room','being with you feels like home','you are the best part of my day','you handle everything with so much grace','you are stronger than you know','I love the way you care about people','you make me want to be better','the way you look at me melts me'];
 var CL=['and I am so lucky to have you.','and that will never change.','so rest well and drink some water.','so take a deep breath, you are doing great.','and I am thinking of you right now.','so smile for me today.','and I love you more every day.','and I would choose you again.','so go and shine today.','and I am always on your side.'];
-function note(force){var r=rng(Math.floor(Date.now()/60000)+(force?Math.floor(Math.random()*99999):0));$('nt').textContent=pick(OP,r)+' '+pick(MD,r)+', '+pick(CL,r)}
+function note(force){var r=rng(Math.floor(Date.now()/60000)+(force?Math.floor(Math.random()*99999):0));$('nt').textContent=pick(OP,r)+' '+pick(MD,r)+', '+pick(CL,r)+' '+pick(P4,r)}
 var OW=[['you miss me','Close your eyes. I am right there with you, even when I am far. Look at our photos and know that I am counting the days until I see you again.'],
 ['you are sad','You are allowed to feel sad. You do not have to be strong every minute. Breathe in slowly, breathe out, and know that you are deeply loved.'],
 ['you cannot sleep','Put the phone down, take three slow breaths, and think of one good thing from today. Sleep well, my love. I will be with you in your dreams.'],
@@ -224,6 +224,15 @@ var P1=['I hope you slept well and woke up gently.','I want you to know I think 
 var P2=['You work so hard and you do not always see how far you have come, but I do.','The way you love is quiet and strong, and it has changed me.','Some days are heavy, but you carry them with such grace.','I am proud of you, not only for the grades, but for who you are.','You are building a future, one lecture at a time, and I am cheering for you.'];
 var P3=['Since 18 July 2024 you have been my favourite person.','Every day with you teaches me something new about love.','I still smile when I see your name on my phone.','Wherever life takes us, I want you beside me.','I promise to keep choosing you.'];
 var P4=['Drink water, eat well and rest when you need to.','Do not forget how special you are.','Look after your heart. It is precious to me.','Take it one day at a time. I am with you.','Smile today. Do it for me.'];
+var X1=['Whatever today brings,','No matter how busy you are,','Right now,','Today and every day,','Before you do anything else,','In case nobody told you,','Just so you know,','Even on the hard days,','Whenever you read this,','Quietly, from far away,'];
+var X2=['I am proud of you','you are loved','you are enough','I believe in you','you are my favourite person','you are beautiful','you are doing great','I am thinking of you','you matter so much to me','I am grateful for you','you make my world better','you have my whole heart','your smile is my favourite sight','you are stronger than you feel','I am lucky to be yours'];
+var X3=['and I mean it.','and that is the truth.','more than you know.','today and always.','and nothing will change that.','from the bottom of my heart.','every single day.','and I will keep telling you.','and I am not going anywhere.','so be kind to yourself today.','so go gently.','so hold your head high.'];
+function lc(t){return t.charAt(0).toLowerCase()+t.slice(1)}
+function gifts(d){var r=rng((d*2654435761+97)%4294967296),c=d%4;r();r();r();
+ if(c===0)return'Compliment: '+pick(X1,r)+' '+pick(X2,r)+', '+pick(X3,r);
+ if(c===1)return'Coupon: '+pick(['One free, long hug','A dinner date, my treat','You choose the movie, no complaints','A full evening of me listening, no phone','A surprise you will not see coming','One long walk together, just us','A day where you decide everything','A back rub whenever you ask','Breakfast made by me','A playlist made just for you','One \u201cI am sorry\u201d that I will mean','Your favourite snack, delivered by me','A photo date wherever you like','A study-date and snacks on me','A night of your favourite series'],r)+'. Valid '+pick(['anytime you ask.','this week.','this month.','whenever you need it most.','until you use it.'],r)+' '+pick(X1,r)+' '+pick(X2,r)+'.';
+ if(c===2)return'Wish: May '+pick(['your exams feel easy','this week bring you good news','your hard work pay off','every door open for you','your heart stay light','your days be calm','your dreams come closer','you rest well tonight','your lectures make sense','everything you touch succeed','you feel as loved as you are'],r)+', '+pick(['my love.','Kiki Baby.','beautiful.','my everything.','my one and only.'],r)+' '+pick(X1,r)+' '+pick(X2,r)+'.';
+ return'Reminder: '+pick(['Drink some water.','Eat something good.','Take a short break.','Stretch your shoulders.','Breathe in slowly, out slowly.','You do not have to do everything today.','Be gentle with yourself.','Sleep early tonight.','Smile for me.','Call someone who loves you.'],r)+' '+pick(X1,r)+' '+pick(X2,r)+'.'}
 var CLS=['Always yours,','With all my love,','Yours forever,','Your Nana Kwame,','Forever and a day,','Yours,'];
 function letter(){var r=rng(Math.floor(Date.now()/21600000)+7);return pick(OP,r)+'\n\n'+pick(P1,r)+' '+pick(P2,r)+'\n\n'+pick(P3,r)+' '+pick(P4,r)+'\n\n'+pick(CLS,r)+'\n'+CFG.from+' 💛'}
 function why(){$('wy').textContent=pick(RS)}
@@ -234,7 +243,7 @@ function toToday(){var h=new Date().getHours();$('hi').textContent=(h<12?'Good m
  var n=new Date(),b=new Date(n.getFullYear(),CFG.bday[0]-1,CFG.bday[1]);if(b<new Date(n.getFullYear(),n.getMonth(),n.getDate()))b=new Date(n.getFullYear()+1,CFG.bday[0]-1,CFG.bday[1]);
  var d=Math.round((b-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/86400000);
  $('bd').textContent=d===0?'🎂 Happy birthday, my love!':'Your birthday (16 October) is in '+d+' day'+(d==1?'':'s')+'.';
- var r=rng(Math.floor(Date.now()/86400000)+3);$('tn').textContent=pick(OP,r)+' '+pick(MD,r)+', '+pick(CL,r);
+ var r=rng(Math.floor(Date.now()/86400000)+3);$('tn').textContent=pick(OP,r)+' '+lc(pick(X1,r))+' '+pick(X2,r)+', '+pick(X3,r)+' '+pick(P3,r);
  $('sd').textContent='day '+dayN();$('st2').textContent=dayN()+' days of choosing each other.'}
 /* ===== quiz ===== */
 var QS=[['What is the best way to end a long day?',['A hug from you','Doing more work','Scrolling alone','Skipping dinner'],0],
@@ -297,10 +306,11 @@ function gal(){var h='';for(var i=1;i<=CFG.photos;i++)h+='<img src="img/k'+i+'.j
 function lb(s){$('lbi').src=s;$('lb').style.display='flex'}
 function introNext(){$('i1').style.display='none';$('i2').style.display='block';$('intro').scrollTop=0}
 function introDone(){$('intro').style.display='none';lset('introSeen','1')}
-function introInit(){if(lget('introSeen'))return;$('i1').style.display='block';$('i2').style.display='none';$('intro').style.display='flex'}
+function introReplay(){$('i1').style.display='block';$('i2').style.display='none';$('intro').style.display='flex'}
+function introInit(){if(PREV||lget('introSeen'))return;$('i1').style.display='block';$('i2').style.display='none';$('intro').style.display='flex'}
 var GF=['Compliment: Your smile could light up a whole city.','Coupon: One free, long hug. Redeem it anytime.','Compliment: You are the most hardworking person I know.','Reminder: Drink some water. Do it for me.','Coupon: You choose the movie, I will not complain.','Compliment: Your laugh is my favourite sound in the world.','Wish: May every exam you write feel easy.','Coupon: One dinner date, my treat.','Compliment: You make hard days feel lighter.','Reminder: You are doing better than you think.','Wish: May this week bring you peace and good news.','Coupon: One full evening of me listening to you, no phone.','Compliment: I love how you care about people.','Reminder: Rest is not laziness. Rest, my love.','Wish: May you always feel as loved as you are.','Coupon: One surprise from me, you will not see it coming.','Compliment: You are beautiful inside and out.','Reminder: I am proud of you today.','Wish: May all your hard work pay off.','Coupon: One day where I do everything you say.','Compliment: Being with you feels like home.','Reminder: Take a deep breath. You have got this.','Wish: May your future be as bright as your smile.','Coupon: One long walk together, just us.','Compliment: You are my favourite person.','Reminder: Eat well today.','Wish: May we have a thousand more beach days.','Coupon: One free pass for me to say sorry and mean it.','Compliment: You are going to be an amazing engineer.','Reminder: Thank you for being in my life.'];
 function gift(){var n=dayN(),h='';$('gp').textContent='You can open every day up to today. Tomorrow\'s is still locked.';for(var d=Math.max(1,n-20);d<=n+3;d++){var lock=d>n;h+='<button class="tile" data-d="'+d+'" '+(lock?'disabled style="opacity:.45"':'')+'><span>'+(lock?'🔒':(d===n?'🎁':'💝'))+'</span>'+d+'</button>'}$('gg').innerHTML=h;
- Array.from(document.querySelectorAll('#gg .tile')).forEach(function(b){b.onclick=function(){var d=+b.dataset.d;$('gb').textContent='Day '+d+' · '+GF[d%GF.length];var im=$('gi');if(d%3===0){im.src='img/k'+(1+d%CFG.photos)+'.jpg';im.style.display='block'}else im.style.display='none'}});
+ Array.from(document.querySelectorAll('#gg .tile')).forEach(function(b){b.onclick=function(){var d=+b.dataset.d;$('gb').textContent='Day '+d+' · '+gifts(d);var im=$('gi');if(d%3===0){im.src='img/k'+(1+d%CFG.photos)+'.jpg';im.style.display='block'}else im.style.display='none'}});
  var t=Array.from(document.querySelectorAll('#gg .tile')).filter(function(b){return+b.dataset.d===n})[0];if(t)t.click()}
 function meet(){var m=CFG.meet;if(!m){$('mt').textContent='Soon, my love. I will set the date.';return}var d=Math.ceil((new Date(m+'T00:00:00')-new Date().setHours(0,0,0,0))/86400000);$('mt').textContent=d>0?d+' day'+(d==1?'':'s')+' until I see you 💛':d===0?'Today is the day! 💛':'I cannot wait for the next time.'}
 var DP=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();DP=e;instInit()});
