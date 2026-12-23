@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>For Kiki Baby 💛</title>
+<meta name="claude:search" content="A private love-letter web page with a secret-word lock. It has daily notes, letters, a love quiz, a memory game, a mood check-in, a shared bucket list and study flashcards, over a looping beach video. Dark, warm gold and burgundy look.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--g:#c2456b;--r:#f3b6c6;--ink:#fff3f6;--tx:#3d1f2b;--card:rgba(255,250,251,.80);--line:rgba(194,69,107,.22)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:115%}@media(min-width:900px){html{font-size:125%}}@media(min-width:1600px){html{font-size:140%}}
+body{margin:0;min-height:100vh;color:var(--tx);font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;background:var(--ink);line-height:1.45}
+#bgv,#bgi{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
+.shade{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(255,238,243,.55),rgba(255,244,247,.80))}
+.wrap{max-width:640px;margin:0 auto;padding:14px 14px 80px}@media(min-width:900px){.wrap{max-width:760px}}@media(min-width:1600px){.wrap{max-width:880px}}
+h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:3.1rem;margin:2px 0 0;color:var(--g);text-align:center;line-height:1.1}
+.sub{text-align:center;opacity:.8;margin:0 0 10px;font-size:1rem}
+.hero{width:100%;aspect-ratio:4/5;max-height:62vh;object-fit:cover;border-radius:26px;display:block;margin:6px 0 12px;box-shadow:0 10px 30px rgba(194,69,107,.25);border:4px solid #fff}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 6px;text-align:center;font:inherit;font-weight:600;color:var(--tx);cursor:pointer;font-size:.95rem}
+.tile span{display:block;font-size:1.6rem;margin-bottom:2px}
+.back{background:none;border:0;color:var(--g);font:inherit;font-size:1.05rem;padding:4px 0 10px;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin:0 0 14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(194,69,107,.12)}
+.card h2{margin:0 0 8px;font-family:'Great Vibes',cursive;font-weight:400;color:var(--g);font-size:1.9rem;line-height:1.1}
+.big{font-size:1.3rem}
+.btn{background:var(--g);color:#fff;border:0;border-radius:24px;padding:10px 20px;font:inherit;font-size:1rem;cursor:pointer;margin:4px 4px 4px 0}
+.btn.alt{background:transparent;color:var(--g);border:1.5px solid var(--g)}
+input,textarea,select{width:100%;background:rgba(255,255,255,.85);color:var(--tx);border:1px solid var(--line);border-radius:14px;padding:10px;font:inherit;font-size:1.05rem}
+textarea{min-height:90px;resize:vertical}
+.sec{display:none}.sec.on{display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:14px;padding:3px 10px;margin:2px;font-size:.95rem;background:#fff8}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;cursor:pointer;border:3px solid #fff}
+#lb{position:fixed;inset:0;background:rgba(40,10,20,.92);display:none;z-index:50;align-items:center;justify-content:center}
+#lb img{max-width:96%;max-height:94%;border-radius:10px}
+#lock{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(255,238,243,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#lock .box{max-width:340px;width:100%;text-align:center}
+#adm{position:fixed;top:8px;right:8px;z-index:30;background:var(--g);color:#fff;border-radius:12px;padding:3px 10px;font-size:.8rem;display:none}
+.qo{display:block;width:100%;text-align:left;margin:6px 0;background:rgba(255,255,255,.8);color:var(--tx);border:1px solid var(--line);border-radius:14px;padding:10px;font:inherit;cursor:pointer}
+.qo.ok{background:#bfe8cb}.qo.bad{background:#f5b9b9}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mc{aspect-ratio:1;border-radius:12px;background:var(--r);display:flex;align-items:center;justify-content:center;font-size:1.4rem;cursor:pointer;background-size:cover;background-position:center}
+.mc.up{background-color:#fff}.mc.done{opacity:.5}
+canvas{width:100%;height:300px;border-radius:16px;background:#3a1630;display:block}
+.tick{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.tick input{width:22px;height:22px;flex:none}
+.fc{min-height:120px;display:flex;align-items:center;justify-content:center;text-align:center;border:1.5px dashed var(--g);border-radius:16px;padding:14px;cursor:pointer;font-size:1.2rem;margin:8px 0}
+small{opacity:.8}
+</style></head>
+<body>
+<video id="bgv" autoplay muted loop playsinline preload="auto" poster="img/poster.jpg"><source src="bg.mp4" type="video/mp4"></video>
+<div class="shade"></div>
+<div id="adm">Preview mode · nothing is saved</div>
+
+<div id="lock"><div class="box card">
+ <div style="font-family:'Great Vibes',cursive;font-size:2.6rem;color:var(--g)">For Kiki Baby</div>
+ <p>Say the secret word.</p>
+ <input id="w" type="password" placeholder="secret word" autocomplete="off" autocapitalize="off">
+ <p id="we" style="color:#ff9aa7;min-height:1.2em;margin:6px 0"></p>
+ <button class="btn" id="wb">Open</button>
+</div></div>
+
+<div class="wrap" id="app" style="display:none">
+ <h1 id="ttl">Kiki Baby</h1>
+ <p class="sub" id="sub"></p>
+
+ <section class="sec" id="s-today">
+  <img class="hero" id="hero" src="img/k2.jpg" alt="">
+  <div class="card"><h2 id="hi"></h2><div class="big" id="dn"></div><p id="bd"></p></div>
+  <div class="tiles" id="tabs"></div>
+  <div class="card"><h2>For you, right now</h2><div id="tn" class="big"></div><button class="btn alt" onclick="WA('Baby, I read what you sent me today 💛')">Reply on WhatsApp</button></div>
+ </section>
+
+ <section class="sec" id="s-notes">
+  <div class="card"><h2>A new note every minute</h2><div id="nt" class="big"></div><p><small>Come back in a minute for another one.</small></p>
+  <button class="btn" onclick="note(true)">Another one</button><button class="btn alt" onclick="WA('Your note: '+$('nt').textContent)">Reply</button></div>
+ </section>
+
+ <section class="sec" id="s-open">
+  <div class="card"><h2>Open when…</h2><div id="ow"></div><div id="ot" class="big" style="margin-top:10px"></div></div>
+ </section>
+
+ <section class="sec" id="s-letter">
+  <div class="card"><h2>Your letter</h2><div id="lt" style="white-space:pre-line"></div><p><small>It changes every 6 hours. There are over 2,000 different ones.</small></p><button class="btn alt" onclick="WA('I read my letter 💛')">Reply</button></div>
+ </section>
+
+ <section class="sec" id="s-why">
+  <div class="card"><h2>Why I love you</h2><div id="wy" class="big">Tap the button.</div><button class="btn" onclick="why()">Tell me why</button></div>
+ </section>
+
+ <section class="sec" id="s-story">
+  <div class="card"><h2>Our story</h2>
+   <p>It started on <b>18 July 2024</b>. Today is <b id="sd"></b>.</p>
+   <p id="st2"></p>
+   <div class="gal" id="gal"></div></div>
+ </section>
+
+ <section class="sec" id="s-sky">
+  <div class="card"><h2>Our sky</h2><canvas id="cv" width="800" height="600"></canvas><p id="skm" class="big">Tap the sky to make a wish star.</p></div>
+ </section>
+
+ <section class="sec" id="s-play">
+  <div class="card"><h2>Love quiz</h2><div id="qz"></div></div>
+  <div class="card"><h2>Memory game</h2><p><small>Find the matching pairs of our photos.</small></p><div class="mem" id="mm"></div><p id="mmsg"></p><button class="btn alt" onclick="memo()">New game</button></div>
+ </section>
+
+ <section class="sec" id="s-mood">
+  <div class="card"><h2>How are you feeling?</h2>
+   <div id="md"></div><div id="mr" class="big" style="margin-top:10px"></div>
+   <p><small id="mh"></small></p></div>
+ </section>
+
+ <section class="sec" id="s-much">
+  <div class="card"><h2>How much do I love you?</h2><input type="range" id="rg" min="0" max="100" value="10"><div id="rt" class="big"></div></div>
+ </section>
+
+ <section class="sec" id="s-voice">
+  <div class="card"><h2>A voice note for you</h2><div id="vt" class="big">Tap “Make one”.</div>
+   <div class="row"><button class="btn" onclick="vMake()">Make one</button><button class="btn alt" onclick="vSay()">▶ Read it to me</button>
+   <select id="vs" style="width:auto"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.15">Fast</option></select></div></div>
+  <div class="card"><h2>Make a wish</h2><textarea id="wt" placeholder="Write your wish here…"></textarea>
+   <button class="btn" onclick="wish()">Keep it</button><button class="btn alt" onclick="WA('My wish: '+$('wt').value)">Send it to him</button><div id="wl"></div></div>
+ </section>
+
+ <section class="sec" id="s-bucket">
+  <div class="card"><h2>Things we'll do together</h2><div id="bk"></div>
+   <div class="row" style="margin-top:10px"><input id="bn" placeholder="Add your own idea…" style="flex:1"><button class="btn" onclick="bAdd()">Add</button></div>
+   <button class="btn alt" onclick="bShare()">Send our list on WhatsApp</button></div>
+ </section>
+
+ <section class="sec" id="s-study">
+  <div class="card"><h2>Flashcards · Civil Engineering</h2>
+   <select id="dk" onchange="dkSet()"></select>
+   <div class="fc" id="fc" onclick="fcFlip()"></div>
+   <div class="row"><button class="btn" onclick="fcNext()">Next</button><button class="btn alt" onclick="fcKnow()">I know this</button><span id="fs"></span></div>
+   <details><summary>Add my own card</summary><input id="fq" placeholder="Question"><br><br><input id="fa" placeholder="Answer"><br><button class="btn" onclick="fcAdd()">Save card</button></details></div>
+  <div class="card"><h2>Focus timer</h2><div class="big" id="tm">25:00</div>
+   <button class="btn" onclick="tmGo(25)">25 min</button><button class="btn alt" onclick="tmGo(5)">5 min break</button><button class="btn alt" onclick="tmStop()">Stop</button><p id="tms"></p></div>
+  <div class="card"><h2>My study notes</h2><textarea id="sn" placeholder="Write what you learned…" oninput="snSave()"></textarea><small>Saved on this phone.</small></div>
+  <div class="card"><h2>Slides reader</h2><p><small>Choose a PDF of your lecture slides to read it here, a page at a time. It stays on your phone.</small></p>
+   <input type="file" id="pf" accept="application/pdf"><div class="row" style="margin-top:8px"><button class="btn alt" onclick="pdfGo(-1)">◀</button><span id="pp"></span><button class="btn alt" onclick="pdfGo(1)">▶</button></div><canvas id="pc" style="height:auto"></canvas></div>
+ </section>
+ <p class="sub"><small>Made for you, with love. 💛</small></p>
+</div>
+<div id="lb" onclick="this.style.display='none'"><img id="lbi"></div>
+
+<script>
+/* ===== settings ===== */
+var CFG={name:'Kiki Baby',codeHash:'888da5db853449fff82b07cbdbf7c755ece0783aa670bb36cc5c4cc9a68fb864',
+adminHash:'8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92',
+wa:'233200684070',from:'Nana Kwame',start:'2024-07-18',bday:[10,16],photos:7};
+var $=function(i){return document.getElementById(i)};
+/* ===== storage (preview mode keeps nothing) ===== */
+var PREV=false,MEM={};
+function lget(k){try{if(PREV)return MEM[k]||null;return localStorage.getItem('kiki'+k)}catch(e){return MEM[k]||null}}
+function lset(k,v){if(PREV){MEM[k]=v;return}try{localStorage.setItem('kiki'+k,v)}catch(e){MEM[k]=v}}
+function jget(k,d){try{var v=lget(k);return v?JSON.parse(v):d}catch(e){return d}}
+function jset(k,v){lset(k,JSON.stringify(v))}
+function WA(t){var a=document.createElement('a');a.href='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(t||'');a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+function sha(s){var b=new TextEncoder().encode(s);return crypto.subtle.digest('SHA-256',b).then(function(h){return Array.from(new Uint8Array(h)).map(function(x){return('0'+x.toString(16)).slice(-2)}).join('')})}
+function rng(seed){var s=seed>>>0||1;return function(){s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296}}
+function pick(a,r){return a[Math.floor((r?r():Math.random())*a.length)]}
+/* ===== lock ===== */
+function unlock(prev){PREV=prev;$('lock').style.display='none';$('app').style.display='block';if(prev)$('adm').style.display='block';start()}
+$('wb').onclick=go;$('w').onkeydown=function(e){if(e.key==='Enter')go()};
+function go(){var v=$('w').value.trim().toLowerCase();sha(v).then(function(h){
+ if(h===CFG.adminHash){try{sessionStorage.kikiADM='1'}catch(e){}unlock(true)}
+ else if(h===CFG.codeHash){try{sessionStorage.kikiADM='0'}catch(e){}unlock(false)}
+ else $('we').textContent='Not that one, my love. Try again.'})}
+try{if(sessionStorage.kikiADM==='1')unlock(true);else if(sessionStorage.kikiADM==='0')unlock(false)}catch(e){}
+/* ===== messages ===== */
+var OP=['Kiki Baby,','My love,','Baby,','Hey you,','Ama,','Sweetheart,','My Kiki,','Beautiful,'];
+var MD=['I just thought of your smile','your laugh is my favourite sound','you make ordinary days feel special','I am so proud of how hard you work','I love how you light up a room','being with you feels like home','you are the best part of my day','you handle everything with so much grace','you are stronger than you know','I love the way you care about people','you make me want to be better','the way you look at me melts me'];
+var CL=['and I am so lucky to have you.','and that will never change.','so rest well and drink some water.','so take a deep breath, you are doing great.','and I am thinking of you right now.','so smile for me today.','and I love you more every day.','and I would choose you again.','so go and shine today.','and I am always on your side.'];
+function note(force){var r=rng(Math.floor(Date.now()/60000)+(force?Math.floor(Math.random()*99999):0));$('nt').textContent=pick(OP,r)+' '+pick(MD,r)+', '+pick(CL,r)}
+var OW=[['you miss me','Close your eyes. I am right there with you, even when I am far. Look at our photos and know that I am counting the days until I see you again.'],
+['you are sad','You are allowed to feel sad. You do not have to be strong every minute. Breathe in slowly, breathe out, and know that you are deeply loved.'],
+['you cannot sleep','Put the phone down, take three slow breaths, and think of one good thing from today. Sleep well, my love. I will be with you in your dreams.'],
+['you have an exam','You have studied hard. You know more than you think. Read the question twice, take it one step at a time, and trust yourself. I believe in you, future engineer.'],
+['you are stressed','Stand up, stretch and drink some water. One task at a time. You do not have to do everything today.'],
+['you feel unloved','You are loved, Ama. By me, by your family, by everyone who is lucky enough to know you. Never doubt it.'],
+['you are happy','Then I am happy too! Keep smiling. Tell me everything about it.'],
+['we had a fight','I am sorry for whatever hurt you. I love you more than I want to be right. Let us talk, calmly, and fix it together.'],
+['you want to give up','Look how far you have come. Rest if you must, but do not quit. Even the strongest structures are built one block at a time.'],
+['it is your birthday','Happy birthday, Kiki Baby! 16 October is the day the world got you. I am so grateful for you. Make a wish, it is coming true.']];
+var RS=['Because you are kind even when nobody is watching.','Because of the way you say my name.','Because you work so hard for your dreams.','Because you make me laugh when I am tired.','Because you are beautiful inside and out.','Because you stayed.','Because of how you care for the people you love.','Because you are the calm in my day.','Because you are brave.','Because your hugs fix everything.','Because you are my best friend.','Because you believe in me.','Because you make small moments feel big.','Because of your smile, always your smile.','Because you are going to be an amazing engineer.','Because you are you.','Because you make me want to build a future.','Because with you, I feel at home.'];
+var P1=['I hope you slept well and woke up gently.','I want you to know I think about you more than you think.','You have been on my mind all day.','Thank you for being patient with me.','Thank you for every message, every laugh, every little moment.'];
+var P2=['You work so hard and you do not always see how far you have come, but I do.','The way you love is quiet and strong, and it has changed me.','Some days are heavy, but you carry them with such grace.','I am proud of you, not only for the grades, but for who you are.','You are building a future, one lecture at a time, and I am cheering for you.'];
+var P3=['Since 18 July 2024 you have been my favourite person.','Every day with you teaches me something new about love.','I still smile when I see your name on my phone.','Wherever life takes us, I want you beside me.','I promise to keep choosing you.'];
+var P4=['Drink water, eat well and rest when you need to.','Do not forget how special you are.','Look after your heart. It is precious to me.','Take it one day at a time. I am with you.','Smile today. Do it for me.'];
+var CLS=['Always yours,','With all my love,','Yours forever,','Your Nana Kwame,','Forever and a day,','Yours,'];
+function letter(){var r=rng(Math.floor(Date.now()/21600000)+7);return pick(OP,r)+'\n\n'+pick(P1,r)+' '+pick(P2,r)+'\n\n'+pick(P3,r)+' '+pick(P4,r)+'\n\n'+pick(CLS,r)+'\n'+CFG.from+' 💛'}
+function why(){$('wy').textContent=pick(RS)}
+/* ===== today ===== */
+function dayN(){var s=new Date(CFG.start+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);return Math.floor((n-s)/86400000)+1}
+function toToday(){var h=new Date().getHours();$('hi').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', Kiki Baby';
+ $('dn').textContent='Day '+dayN()+' of us';
+ var n=new Date(),b=new Date(n.getFullYear(),CFG.bday[0]-1,CFG.bday[1]);if(b<new Date(n.getFullYear(),n.getMonth(),n.getDate()))b=new Date(n.getFullYear()+1,CFG.bday[0]-1,CFG.bday[1]);
+ var d=Math.round((b-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/86400000);
+ $('bd').textContent=d===0?'🎂 Happy birthday, my love!':'Your birthday (16 October) is in '+d+' day'+(d==1?'':'s')+'.';
+ var r=rng(Math.floor(Date.now()/86400000)+3);$('tn').textContent=pick(OP,r)+' '+pick(MD,r)+', '+pick(CL,r);
+ $('sd').textContent='day '+dayN();$('st2').textContent=dayN()+' days of choosing each other.'}
+/* ===== quiz ===== */
+var QS=[['What is the best way to end a long day?',['A hug from you','Doing more work','Scrolling alone','Skipping dinner'],0],
+['Who is going to be an amazing engineer?',['Kiki Baby','Nobody yet','Only the lecturers','The calculator'],0],
+['What should you do when you feel tired?',['Rest and drink water','Skip meals','Ignore it','Stay up all night'],0],
+['When did our story begin?',['18 July 2024','1 January 2020','Last week','It has not started'],0],
+['What is your birthday month?',['October','March','June','December'],0]];
+var qi=0,qs=0;function quiz(){var q=QS[qi];if(q&&!q.sh){var c=q[1][q[2]];q[1].sort(function(){return Math.random()-.5});q[2]=q[1].indexOf(c);q.sh=1}if(!q){$('qz').innerHTML='<div class="big">You got '+qs+' out of '+QS.length+'! 💛</div><button class="btn" onclick="qi=0;qs=0;quiz()">Play again</button>';return}
+ var h='<p>'+(qi+1)+'/'+QS.length+' · '+q[0]+'</p>';q[1].forEach(function(o,i){h+='<button class="qo" data-i="'+i+'">'+o+'</button>'});$('qz').innerHTML=h;
+ Array.from(document.querySelectorAll('#qz .qo')).forEach(function(b){b.onclick=function(){var ok=+b.dataset.i===q[2];if(ok)qs++;b.classList.add(ok?'ok':'bad');Array.from(document.querySelectorAll('#qz .qo')).forEach(function(x){x.onclick=null});setTimeout(function(){qi++;quiz()},800)}})}
+/* ===== memory ===== */
+var mf=[],mlock=false,mdone=0;
+function memo(){var ids=[1,2,3,4,5,6,7];ids.sort(function(){return Math.random()-.5});ids=ids.slice(0,6);var cards=ids.concat(ids).sort(function(){return Math.random()-.5});mdone=0;mf=[];mlock=false;$('mmsg').textContent='';
+ $('mm').innerHTML=cards.map(function(c){return'<div class="mc" data-c="'+c+'">💛</div>'}).join('');
+ Array.from(document.querySelectorAll('.mc')).forEach(function(d){d.onclick=function(){if(mlock||d.classList.contains('up')||d.classList.contains('done'))return;d.classList.add('up');d.textContent='';d.style.backgroundImage='url(img/k'+d.dataset.c+'.jpg)';mf.push(d);
+ if(mf.length===2){mlock=true;setTimeout(function(){if(mf[0].dataset.c===mf[1].dataset.c){mf.forEach(function(x){x.classList.add('done')});mdone++;if(mdone===6)$('mmsg').textContent='You found them all! 💛'}else mf.forEach(function(x){x.classList.remove('up');x.style.backgroundImage='';x.textContent='💛'});mf=[];mlock=false},700)}}})}
+/* ===== mood ===== */
+var MO=[['😊 Happy','I love seeing you happy. Hold on to this feeling and tell me everything!'],['😴 Tired','Rest, my love. Water, a snack, and a short break. You have done enough for now.'],['😔 Sad','Come here. I am holding you in my heart. It will pass, and I am here until it does.'],['😤 Stressed','Pause. Breathe in for 4, out for 6. One thing at a time. You can do this.'],['🥰 Loved','Good, because you are. Always.'],['😡 Angry','You are allowed to be upset. Tell me what happened and I will listen.'],['🤒 Unwell','Please rest and see someone if it continues. Take care of yourself, baby.'],['🤩 Excited','Yes! Tell me, tell me!']];
+function moods(){var h='';MO.forEach(function(m,i){h+='<button class="btn alt" data-i="'+i+'">'+m[0]+'</button>'});$('md').innerHTML=h;Array.from(document.querySelectorAll('#md .btn')).forEach(function(b){b.onclick=function(){var m=MO[+b.dataset.i];$('mr').textContent=m[1];var l=jget('mood',[]);l.push([Date.now(),m[0]]);jset('mood',l.slice(-30));$('mh').textContent='You have shared your mood '+l.length+' time'+(l.length>1?'s':'')+'.'}})}
+/* ===== how much ===== */
+var HM=['A little. Just kidding.','More than coffee in the morning.','More than a free weekend.','More than a perfect score.','More than the whole sky.','So much I ran out of numbers.'];
+$('rg').oninput=function(){var v=+this.value;$('rt').textContent=v>=100?'To infinity and beyond 💛':HM[Math.min(5,Math.floor(v/18))]+' ('+v+'%)'};
+/* ===== voice ===== */
+var VT='';function vMake(){var r=Math.random;VT=pick(OP)+' '+pick(P1)+' '+pick(P2)+' '+pick(P3)+' '+pick(CL);$('vt').textContent=VT;vSay()}
+function vSay(){if(!VT)vMake();if(!('speechSynthesis'in window)){alert('Sound is not available on this phone.');return}speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(VT.replace(/💛/g,''));u.rate=+$('vs').value;var vs=speechSynthesis.getVoices().filter(function(v){return/^en/i.test(v.lang)});var b=vs.find(function(v){return/google us|samantha|aria|jenny|natural|female|zira/i.test(v.name)})||vs[0];if(b)u.voice=b;u.lang='en-US';speechSynthesis.speak(u)}
+function wish(){var v=$('wt').value.trim();if(!v)return;var l=jget('wishes',[]);l.unshift(v);jset('wishes',l.slice(0,20));$('wt').value='';wl()}
+function wl(){$('wl').innerHTML=jget('wishes',[]).map(function(w){return'<p class="pill">'+esc(w)+'</p>'}).join('')}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+/* ===== bucket list ===== */
+var BK0=['Watch the sunset by the sea','Take a trip together','Cook a meal together','Build a Lego or model together','Visit a new restaurant','Take a photo in every place we go','Have a lazy movie day','Study date at a quiet cafe','Watch the stars','Celebrate your graduation together'];
+function bk(){var l=jget('bk',BK0.map(function(t){return[t,0]}));jset('bk',l);$('bk').innerHTML=l.map(function(x,i){return'<label class="tick"><input type="checkbox" data-i="'+i+'" '+(x[1]?'checked':'')+'><span>'+esc(x[0])+'</span></label>'}).join('');
+ Array.from(document.querySelectorAll('#bk input')).forEach(function(c){c.onchange=function(){var l=jget('bk',[]);l[+c.dataset.i][1]=c.checked?1:0;jset('bk',l)}})}
+function bAdd(){var v=$('bn').value.trim();if(!v)return;var l=jget('bk',[]);l.push([v,0]);jset('bk',l);$('bn').value='';bk()}
+function bShare(){var l=jget('bk',[]);WA('Our list 💛\n'+l.map(function(x){return(x[1]?'✅ ':'⬜ ')+x[0]}).join('\n'))}
+/* ===== study ===== */
+var DK={'Soil mechanics':[['What is the unit weight of water?','9.81 kN/m³'],['Define void ratio (e)','Volume of voids ÷ volume of solids'],['What does the Mohr-Coulomb equation say?','τ = c + σ tan φ'],['What is consolidation?','Slow squeezing out of water from a saturated soil under load'],['What is the liquid limit?','Water content at which soil changes from plastic to liquid']],
+'Structures':[['What is a statically determinate beam?','One whose reactions can be found from equilibrium alone'],['Bending moment for a simply supported beam with UDL?','wL²/8 at midspan'],['What is Young’s modulus?','Stress ÷ strain in the elastic range'],['Define shear force','The sum of vertical forces on one side of a section'],['What is a point of contraflexure?','Where bending moment changes sign']],
+'Hydraulics':[['State Bernoulli’s equation','p/ρg + v²/2g + z = constant along a streamline'],['What is the Reynolds number?','ρvD/μ, the ratio of inertial to viscous forces'],['Continuity equation?','Q = A × v is constant'],['Manning’s equation?','v = (1/n) R^(2/3) S^(1/2)'],['What is head loss?','Energy lost per unit weight of fluid, e.g. to friction']],
+'Materials':[['What are the main ingredients of concrete?','Cement, water, fine and coarse aggregate'],['Typical water-cement ratio for normal concrete?','About 0.4 to 0.6'],['Why do we cure concrete?','To keep it moist so cement hydrates and gains strength'],['What is slump test for?','To measure the workability of fresh concrete'],['Characteristic strength at 28 days?','The strength below which only 5% of results fall']]};
+var dk,ci=0,fl=false;
+function dkInit(){var u=jget('mycards',[]);if(u.length)DK['My cards']=u;$('dk').innerHTML=Object.keys(DK).map(function(k){return'<option>'+k+'</option>'}).join('');dkSet()}
+function dkSet(){dk=DK[$('dk').value];ci=0;fl=false;fcShow()}
+function fcShow(){var c=dk[ci%dk.length];$('fc').textContent=fl?c[1]:c[0];$('fs').textContent=' Card '+((ci%dk.length)+1)+'/'+dk.length}
+function fcFlip(){fl=!fl;fcShow()}function fcNext(){ci++;fl=false;fcShow()}function fcKnow(){fcNext()}
+function fcAdd(){var q=$('fq').value.trim(),a=$('fa').value.trim();if(!q||!a)return;var u=jget('mycards',[]);u.push([q,a]);jset('mycards',u);DK['My cards']=u;$('fq').value=$('fa').value='';dkInit();$('dk').value='My cards';dkSet()}
+var tmI=null;function tmGo(m){tmStop();var e=Date.now()+m*60000;$('tms').textContent=m===25?'Focus. You can do this.':'Break time. Stretch and drink water.';tmI=setInterval(function(){var s=Math.max(0,Math.round((e-Date.now())/1000));$('tm').textContent=('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2);if(!s){tmStop();$('tms').textContent='Done! Well done, love. 💛'}},500)}
+function tmStop(){if(tmI)clearInterval(tmI);tmI=null}
+function snSave(){lset('notes',$('sn').value)}
+var PDF=null,PG=1,pjs=false;
+function loadPdfJs(cb){if(window.pdfjsLib)return cb();var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=function(){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';cb()};s.onerror=function(){$('pp').textContent='Could not load the reader. Check your internet.'};document.head.appendChild(s)}
+$('pf').onchange=function(){var f=this.files[0];if(!f)return;loadPdfJs(function(){var rd=new FileReader();rd.onload=function(){pdfjsLib.getDocument({data:new Uint8Array(rd.result)}).promise.then(function(d){PDF=d;PG=1;pdfShow()})};rd.readAsArrayBuffer(f)})};
+function pdfShow(){PDF.getPage(PG).then(function(p){var c=$('pc'),v=p.getViewport({scale:1.4});c.width=v.width;c.height=v.height;p.render({canvasContext:c.getContext('2d'),viewport:v});$('pp').textContent=' Page '+PG+'/'+PDF.numPages+' '})}
+function pdfGo(d){if(!PDF)return;PG=Math.min(PDF.numPages,Math.max(1,PG+d));pdfShow()}
+/* ===== sky ===== */
+var stars=[],cvx;function sky(){var c=$('cv');cvx=c.getContext('2d');if(!stars.length)for(var i=0;i<90;i++)stars.push({x:Math.random()*800,y:Math.random()*600,r:Math.random()*1.6+.4,p:Math.random()*6,w:0});
+ var t=0;function f(){t+=.03;cvx.clearRect(0,0,800,600);stars.forEach(function(s){cvx.globalAlpha=.4+.6*Math.abs(Math.sin(t+s.p));cvx.fillStyle=s.w?'#ffd0dc':'#fff';cvx.beginPath();cvx.arc(s.x,s.y,s.w?s.r*3:s.r,0,7);cvx.fill()});cvx.globalAlpha=1;if($('s-sky').classList.contains('on'))requestAnimationFrame(f)}f();
+ c.onclick=function(e){var b=c.getBoundingClientRect();stars.push({x:(e.clientX-b.left)*800/b.width,y:(e.clientY-b.top)*600/b.height,r:2,p:0,w:1});$('skm').textContent=pick(['Wish made. I will make it come true. 💛','That star is for you.','I wished for you, again.','One more star for us.'])}}
+/* ===== gallery ===== */
+function gal(){var h='';for(var i=1;i<=CFG.photos;i++)h+='<img src="img/k'+i+'.jpg" loading="lazy" onclick="lb(this.src)">';$('gal').innerHTML=h}
+function lb(s){$('lbi').src=s;$('lb').style.display='flex'}
+/* ===== tabs ===== */
+var TB=[['today','Today'],['notes','Notes'],['open','Open when'],['letter','Letter'],['why','Why I love you'],['story','Our story'],['sky','Our sky'],['play','Play'],['mood','Mood'],['much','How much'],['voice','Voice & wishes'],['bucket','Together'],['study','Study']];
+var IC={today:'🏠',notes:'💌',open:'📬',letter:'✉️',why:'💛',story:'📸',sky:'🌙',play:'🎮',mood:'🌸',much:'💗',voice:'🎧',bucket:'🌅',study:'📚'};
+function show(id){TB.forEach(function(t){$('s-'+t[0]).classList.toggle('on',t[0]===id)});if(id==='sky')sky();if(id==='letter')$('lt').textContent=letter();if(id==='notes')note();if(id==='today')$('hero').src='img/k'+(1+Math.floor(Math.random()*CFG.photos))+'.jpg';window.scrollTo(0,0)}
+function start(){$('sub').textContent='From Nana Kwame, with love';$('tabs').innerHTML=TB.slice(1).map(function(t){return'<button class="tile" data-t="'+t[0]+'"><span>'+IC[t[0]]+'</span>'+t[1]+'</button>'}).join('');Array.from(document.querySelectorAll('#tabs .tile')).forEach(function(b){b.onclick=function(){show(b.dataset.t)}});TB.slice(1).forEach(function(t){var d=document.createElement('button');d.className='back';d.textContent='← Menu';d.onclick=function(){show('today')};var e=$('s-'+t[0]);e.insertBefore(d,e.firstChild)});
+ $('ow').innerHTML=OW.map(function(o,i){return'<button class="btn alt" data-i="'+i+'">'+o[0]+'</button>'}).join('');Array.from(document.querySelectorAll('#ow .btn')).forEach(function(b){b.onclick=function(){$('ot').textContent=OW[+b.dataset.i][1]}});
+ toToday();gal();quiz();memo();moods();bk();wl();dkInit();$('sn').value=lget('notes')||'';$('rg').oninput.call($('rg'));show('today')}
+</script></body></html>
