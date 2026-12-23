@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>For Kiki Baby 💛</title>
 <meta name="claude:search" content="A private love-letter web page with a secret-word lock. It has daily notes, letters, a love quiz, a memory game, a mood check-in, a shared bucket list and study flashcards, over a looping beach video. Dark, warm gold and burgundy look.">
-<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#c2456b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kiki Baby"><meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 :root{--g:#c2456b;--r:#f3b6c6;--ink:#fff3f6;--tx:#3d1f2b;--card:rgba(255,250,251,.80);--line:rgba(194,69,107,.22)}
@@ -90,6 +90,7 @@ small{opacity:.8}
   <img class="hero" id="hero" src="img/k2.jpg" alt="">
   <div class="card"><h2 id="hi"></h2><div class="big" id="dn"></div><p id="bd"></p></div>
   <div class="tiles" id="tabs"></div>
+  <div class="card" id="inst" style="display:none"><h2>Keep me on your phone</h2><p id="ip"></p><button class="btn" id="ib" style="display:none">Install on my phone</button></div>
   <div class="card"><h2>For you, right now</h2><div id="tn" class="big"></div><button class="btn alt" onclick="WA('Baby, I read what you sent me today 💛')">Reply on WhatsApp</button></div>
  </section>
 
@@ -302,12 +303,19 @@ function gift(){var n=dayN(),h='';$('gp').textContent='You can open every day up
  Array.from(document.querySelectorAll('#gg .tile')).forEach(function(b){b.onclick=function(){var d=+b.dataset.d;$('gb').textContent='Day '+d+' · '+GF[d%GF.length];var im=$('gi');if(d%3===0){im.src='img/k'+(1+d%CFG.photos)+'.jpg';im.style.display='block'}else im.style.display='none'}});
  var t=Array.from(document.querySelectorAll('#gg .tile')).filter(function(b){return+b.dataset.d===n})[0];if(t)t.click()}
 function meet(){var m=CFG.meet;if(!m){$('mt').textContent='Soon, my love. I will set the date.';return}var d=Math.ceil((new Date(m+'T00:00:00')-new Date().setHours(0,0,0,0))/86400000);$('mt').textContent=d>0?d+' day'+(d==1?'':'s')+' until I see you 💛':d===0?'Today is the day! 💛':'I cannot wait for the next time.'}
+var DP=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();DP=e;instInit()});
+function instInit(){var sa=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(sa){$('inst').style.display='none';return}
+ var ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/i.test(ua);
+ if(DP){$('inst').style.display='block';$('ib').style.display='inline-block';$('ip').textContent='Install this page like an app, so it opens straight from your home screen.';$('ib').onclick=function(){DP.prompt();DP.userChoice.then(function(){DP=null;$('inst').style.display='none'})}}
+ else if(ios){$('inst').style.display='block';$('ip').innerHTML='To keep this on your iPhone: open this page in <b>Safari</b>, tap the <b>Share</b> button (the square with an arrow), then choose <b>Add to Home Screen</b>, then <b>Add</b>.'}
+ else if(and){$('inst').style.display='block';$('ip').innerHTML='To keep this on your phone: tap the <b>⋮ menu</b> in Chrome, then choose <b>Install app</b> (or <b>Add to Home screen</b>).'}}
+if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
 /* ===== tabs ===== */
 var TB=[['today','Today'],['notes','Notes'],['open','Open when'],['letter','Letter'],['why','Why I love you'],['story','Our story'],['sky','Our sky'],['play','Play'],['mood','Mood'],['much','How much'],['voice','Voice & wishes'],['bucket','Together'],['gift','Daily gift'],['reply','Message me'],['meet','Countdown'],['study','Study']];
 var IC={today:'🏠',notes:'💌',open:'📬',letter:'✉️',why:'💛',story:'📸',sky:'🌙',play:'🎮',mood:'🌸',much:'💗',voice:'🎧',bucket:'🌅',gift:'🎁',reply:'💬',meet:'⏳',study:'📚'};
 function show(id){TB.forEach(function(t){$('s-'+t[0]).classList.toggle('on',t[0]===id)});if(id==='sky')sky();if(id==='letter')$('lt').textContent=letter();if(id==='notes')note();if(id==='gift')gift();if(id==='meet')meet();if(id==='today')$('hero').src='img/k'+(1+Math.floor(Math.random()*CFG.photos))+'.jpg';window.scrollTo(0,0)}
 function start(){$('sub').textContent='From Nana Kwame, with love';$('tabs').innerHTML=TB.slice(1).map(function(t){return'<button class="tile" data-t="'+t[0]+'"><span>'+IC[t[0]]+'</span>'+t[1]+'</button>'}).join('');Array.from(document.querySelectorAll('#tabs .tile')).forEach(function(b){b.onclick=function(){show(b.dataset.t)}});TB.slice(1).forEach(function(t){var d=document.createElement('button');d.className='back';d.textContent='← Menu';d.onclick=function(){show('today')};var e=$('s-'+t[0]);e.insertBefore(d,e.firstChild)});
  $('ow').innerHTML=OW.map(function(o,i){return'<button class="btn alt" data-i="'+i+'">'+o[0]+'</button>'}).join('');Array.from(document.querySelectorAll('#ow .btn')).forEach(function(b){b.onclick=function(){$('ot').textContent=OW[+b.dataset.i][1]}});
- toToday();gal();quiz();memo();moods();bk();wl();dkInit();$('sn').value=lget('notes')||'';$('rg').oninput.call($('rg'));show('today');introInit()}
+ toToday();gal();quiz();memo();moods();bk();wl();dkInit();$('sn').value=lget('notes')||'';$('rg').oninput.call($('rg'));show('today');introInit();instInit()}
 window.addEventListener('DOMContentLoaded',function(){try{if(sessionStorage.kikiADM==='1')unlock(true);else if(sessionStorage.kikiADM==='0')unlock(false)}catch(e){}});
 </script></body></html>
